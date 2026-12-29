@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizzería Rafael — Pizzas en Tehuacán</title>
+<meta name="description" content="Pizzería Rafael · Pizzas recién horneadas en Tehuacán, Puebla. Pide por WhatsApp.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root { --rojo:#b3271e; --rojo2:#8f1d16; --queso:#f7b731; --crema:#fff7ea; --carbon:#221610; --txt:#3a2418; }
+  body { font-family:'Segoe UI', Arial, sans-serif; background:var(--crema); color:var(--txt); }
+  .wrap { max-width:520px; margin:0 auto; padding:0 0 110px; position:relative; z-index:1; }
+
+  /* ===== ENTRADA ANIMADA ===== */
+  #intro { position:fixed; inset:0; z-index:60; background:radial-gradient(120% 100% at 50% 0%, #3a1d10 0%, #221610 60%); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; transition:opacity .8s ease; }
+  #intro.fuera { opacity:0; pointer-events:none; }
+  #intro .capa { position:absolute; border-radius:50%; opacity:.5; }
+  #intro .nombre { font-family:Georgia,serif; color:#ffe9c4; font-size:2.6rem; letter-spacing:.06em; margin-top:10px; text-align:center; text-shadow:0 3px 20px rgba(0,0,0,.6); }
+  #intro .nombre span { color:var(--queso); }
+  #intro .lema { color:#f3d9a4; letter-spacing:.28em; font-size:.72rem; text-transform:uppercase; margin-top:8px; }
+  #intro .toca { margin-top:30px; color:#fff; font-size:.85rem; letter-spacing:.2em; text-transform:uppercase; border:1px solid rgba(243,217,164,.8); background:rgba(179,39,30,.5); padding:11px 22px; border-radius:999px; animation:parpadeo 1.8s ease-in-out infinite; }
+  @keyframes parpadeo { 0%,100%{opacity:.55} 50%{opacity:1} }
+  #intro .rebanada { width:170px; height:auto; filter:drop-shadow(0 18px 24px rgba(0,0,0,.45)); }
+
+  /* ===== ENCABEZADO ===== */
+  header { position:sticky; top:0; z-index:30; background:rgba(34,22,16,.96); display:flex; align-items:center; gap:10px; padding:9px 16px; box-shadow:0 4px 16px rgba(0,0,0,.25); }
+  header svg { width:36px; height:auto; }
+  header .hnombre { font-family:Georgia,serif; color:#ffe9c4; font-size:1.15rem; }
+  header .hnombre span { color:var(--queso); }
+  header .hhorario { margin-left:auto; color:#f3d9a4; font-size:.72rem; text-align:right; line-height:1.35; }
+
+  .hero { text-align:center; padding:30px 22px 6px; }
+  .hero .mini { letter-spacing:.32em; font-size:.72rem; color:var(--rojo); text-transform:uppercase; font-weight:bold; }
+  .hero h1 { font-family:Georgia,serif; font-weight:normal; font-size:2.5rem; color:var(--carbon); margin:6px 0 4px; }
+  .hero h1 span { color:var(--rojo); }
+  .hero .frase { font-family:Georgia,serif; font-style:italic; color:#7a5a48; }
+  .hero .horario { margin-top:12px; display:inline-block; background:#fff; border:1px solid #eccfa0; color:#8a5a20; padding:8px 16px; border-radius:999px; font-size:.85rem; box-shadow:0 4px 12px rgba(120,60,10,.10); }
+  .video-estrella { margin:20px 18px 0; border-radius:16px; overflow:hidden; box-shadow:0 14px 30px rgba(90,30,5,.30); border:3px solid #fff; }
+  .video-estrella video { width:100%; display:block; }
+  .video-estrella .pie-v { background:var(--carbon); color:#f3d9a4; text-align:center; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; padding:8px; }
+
+  section { padding:30px 18px 4px; }
+  h2 { font-family:Georgia,serif; font-weight:normal; font-size:1.5rem; color:var(--carbon); text-align:center; }
+  h2 .rojo { color:var(--rojo); }
+  .linea { width:56px; height:3px; background:var(--queso); border-radius:2px; margin:10px auto 18px; }
+
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:430px) { .grid { grid-template-columns:1fr; } }
+  .card { background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 8px 22px rgba(90,40,10,.12); border:1px solid #f0dfC4; position:relative; display:flex; flex-direction:column; }
+  .card img { width:100%; height:170px; object-fit:cover; display:block; }
+  .fav { position:absolute; top:10px; left:10px; background:var(--queso); color:#5c3400; font-weight:bold; font-size:.72rem; padding:5px 10px; border-radius:999px; box-shadow:0 3px 10px rgba(0,0,0,.25); letter-spacing:.04em; }
+  .card .cuerpo { padding:13px 14px 15px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card h3 { font-family:Georgia,serif; font-weight:normal; font-size:1.12rem; color:var(--carbon); }
+  .card p.desc { font-size:.83rem; color:#7a5f4d; line-height:1.45; }
+  .tamanos { display:flex; gap:6px; flex-wrap:wrap; }
+  .tam { border:1.5px solid #e3c896; background:#fffaf0; color:#8a5a20; border-radius:999px; padding:6px 10px; font-size:.78rem; cursor:pointer; }
+  .tam b { color:var(--rojo); }
+  .tam.sel { background:var(--rojo); border-color:var(--rojo); color:#fff; }
+  .tam.sel b { color:#ffe9c4; }
+  .fila-add { display:flex; align-items:center; gap:8px; margin-top:auto; }
+  .qty { display:flex; align-items:center; gap:2px; border:1.5px solid #e3c896; border-radius:999px; overflow:hidden; }
+  .qty button { background:#fffaf0; border:none; width:30px; height:34px; font-size:1.05rem; cursor:pointer; color:var(--rojo); font-weight:bold; }
+  .qty span { min-width:24px; text-align:center; font-weight:bold; }
+  .btn-add { flex:1; background:var(--rojo); color:#fff; border:none; padding:10px 8px; border-radius:999px; font-size:.9rem; font-weight:bold; cursor:pointer; box-shadow:0 5px 14px rgba(179,39,30,.35); }
+  .btn-add:active { transform:scale(.97); }
+  .precio-unico { font-family:Georgia,serif; font-size:1.25rem; color:var(--rojo); }
+
+  /* ===== CARRITO ===== */
+  #carrito .caja { background:#fff; border:1.5px dashed #d9b878; border-radius:16px; padding:18px 16px; }
+  #listaCarrito { list-style:none; }
+  #listaCarrito li { display:flex; align-items:center; gap:8px; padding:9px 0; border-bottom:1px dashed #ecd9b8; font-size:.93rem; }
+  #listaCarrito .detalle { flex:1; line-height:1.35; }
+  #listaCarrito .detalle small { color:#8a6f57; display:block; }
+  #listaCarrito .sub { font-weight:bold; color:var(--rojo); white-space:nowrap; }
+  .mini-qty { display:flex; align-items:center; gap:2px; }
+  .mini-qty button { width:26px; height:26px; border-radius:50%; border:1.5px solid #e3c896; background:#fffaf0; color:var(--rojo); font-weight:bold; cursor:pointer; line-height:1; }
+  .btn-x { background:none; border:none; color:#b0a090; font-size:1rem; cursor:pointer; padding:2px 4px; }
+  .vacio { text-align:center; color:#9b8570; font-size:.92rem; padding:12px 0; }
+  .total-fila { display:flex; justify-content:space-between; font-family:Georgia,serif; font-size:1.3rem; margin:14px 2px 4px; color:var(--carbon); }
+  .total-fila b { color:var(--rojo); }
+  #nombreCliente { width:100%; padding:13px; border:1.5px solid #e3c896; border-radius:10px; font-size:1rem; text-align:center; margin:10px 0 12px; background:#fffdf7; }
+  .btn-enviar { display:block; width:100%; background:#25d366; color:#083d1e; border:none; font-weight:bold; padding:15px; border-radius:999px; font-size:1.02rem; cursor:pointer; box-shadow:0 6px 18px rgba(37,211,102,.35); }
+  .btn-enviar:disabled { background:#cfd4cf; color:#6a726a; box-shadow:none; cursor:not-allowed; }
+  .nota { text-align:center; font-size:.78rem; color:#9b8570; margin-top:10px; line-height:1.5; }
+
+  .faq { background:#fff; border:1px solid #f0dfc4; border-radius:14px; padding:16px 18px; margin-bottom:12px; box-shadow:0 6px 16px rgba(90,40,10,.07); }
+  .faq h3 { font-size:.98rem; color:var(--rojo); margin-bottom:5px; font-family:Georgia,serif; font-weight:normal; }
+  .faq p { font-size:.9rem; color:#6b5138; line-height:1.55; }
+
+  .share-btn { display:block; text-align:center; margin:22px 18px 0; background:#fff; border:1.5px solid #25d366; color:#0b7a3e; text-decoration:none; font-weight:bold; padding:13px; border-radius:999px; font-size:.95rem; }
+  footer { text-align:center; padding:30px 20px 8px; color:#9b8570; font-size:.82rem; line-height:1.7; }
+  footer .marca { color:var(--rojo); letter-spacing:.2em; font-weight:bold; }
+
+  #barraCarrito { position:fixed; left:50%; transform:translateX(-50%) translateY(120px); bottom:14px; z-index:40; background:var(--carbon); color:#ffe9c4; border-radius:999px; padding:12px 20px; font-size:.92rem; box-shadow:0 10px 26px rgba(0,0,0,.35); transition:transform .35s ease; cursor:pointer; white-space:nowrap; }
+  #barraCarrito.visible { transform:translateX(-50%) translateY(0); }
+  #barraCarrito b { color:var(--queso); }
+
+  .revela { opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
+  .revela.visible { opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<!-- Mascota: rebanada de pizza (SVG reutilizable) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="rebanada">
+      <path d="M8,22 Q60,-10 112,22 L104,37 Q60,13 16,37 Z" fill="#dfa253" stroke="#b57a33" stroke-width="2.5"/>
+      <path d="M16,37 Q60,13 104,37 L67,117 Q60,130 53,117 Z" fill="#f7b731" stroke="#e09f1f" stroke-width="2"/>
+      <circle cx="28" cy="58" r="5.5" fill="#f7b731"/>
+      <circle cx="93" cy="56" r="5" fill="#f7b731"/>
+      <circle cx="45" cy="55" r="9.5" fill="#c23a2a" stroke="#93291d" stroke-width="2.5"/>
+      <circle cx="76" cy="62" r="9.5" fill="#c23a2a" stroke="#93291d" stroke-width="2.5"/>
+      <circle cx="59" cy="88" r="9.5" fill="#c23a2a" stroke="#93291d" stroke-width="2.5"/>
+      <circle cx="42" cy="52" r="2.4" fill="#e88a7a"/>
+      <circle cx="79" cy="59" r="2.4" fill="#e88a7a"/>
+      <circle cx="56" cy="85" r="2.4" fill="#e88a7a"/>
+      <ellipse cx="63" cy="42" rx="7" ry="4" fill="#3e9b4f" transform="rotate(-18 63 42)"/>
+      <ellipse cx="40" cy="34" rx="16" ry="5" fill="#ffffff" opacity=".22"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- ENTRADA ANIMADA -->
+<div id="intro" title="Toca para entrar">
+  <div class="capa" style="width:340px;height:340px;background:#b3271e;top:-120px;left:-120px;filter:blur(70px)"></div>
+  <div class="capa" style="width:280px;height:280px;background:#f7b731;bottom:-100px;right:-90px;filter:blur(70px)"></div>
+  <svg class="rebanada" viewBox="0 0 120 132" aria-label="Rebanada de pizza"><use href="#rebanada"/></svg>
+  <div class="nombre">Pizzería <span>Rafael</span></div>
+  <div class="lema">Recién horneada · Tehuacán</div>
+  <div class="toca">Toca para ver el menú</div>
+</div>
+
+<header>
+  <svg viewBox="0 0 120 132" aria-hidden="true"><use href="#rebanada"/></svg>
+  <div class="hnombre">Pizzería <span>Rafael</span></div>
+  <div class="hhorario">Lun a Dom<br>1:00 PM – 10:00 PM</div>
+</header>
+
+<div class="wrap">
+  <div class="hero revela">
+    <div class="mini">Pizzas al horno · Para llevar y a domicilio</div>
+    <h1>Pizzería <span>Rafael</span></h1>
+    <p class="frase">«La rebanada perfecta sí existe… y está aquí.»</p>
+    <div><span class="horario">🕐 Abierto · Lun a Dom · 1:00 PM a 10:00 PM</span></div>
+  </div>
+
+  <div class="video-estrella revela">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/pizza-girando-poster.jpg">
+      <source src="assets/pizza-girando.mp4" type="video/mp4">
+    </video>
+    <div class="pie-v">★ Así sale del horno ★</div>
+  </div>
+
+  <section class="revela">
+    <h2>Nuestras <span class="rojo">Pizzas</span></h2>
+    <div class="linea"></div>
+    <div class="grid">
+
+      <article class="card" data-producto="Pizza Pepperoni">
+        <span class="fav">★ El favorito</span>
+        <img src="assets/pepperoni.jpg" alt="Pizza Pepperoni">
+        <div class="cuerpo">
+          <h3>Pizza Pepperoni</h3>
+          <p class="desc">La clásica: pepperoni crujiente, mozzarella fundida y salsa de tomate de la casa.</p>
+          <div class="tamanos">
+            <button class="tam" data-tam="Chica" data-precio="99">Chica <b>$99</b></button>
+            <button class="tam sel" data-tam="Mediana" data-precio="139">Mediana <b>$139</b></button>
+            <button class="tam" data-tam="Grande" data-precio="179">Grande <b>$179</b></button>
+          </div>
+          <div class="fila-add">
+            <div class="qty"><button class="menos" aria-label="Quitar uno">−</button><span class="cant">1</span><button class="mas" aria-label="Agregar uno">+</button></div>
+            <button class="btn-add">Agregar 🍕</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-producto="Pizza Hawaiana">
+        <img src="assets/hawaiana.jpg" alt="Pizza Hawaiana">
+        <div class="cuerpo">
+          <h3>Pizza Hawaiana</h3>
+          <p class="desc">Jamón, piña dulce y mucho queso. La que nunca falta en la mesa.</p>
+          <div class="tamanos">
+            <button class="tam" data-tam="Chica" data-precio="99">Chica <b>$99</b></button>
+            <button class="tam sel" data-tam="Mediana" data-precio="139">Mediana <b>$139</b></button>
+            <button class="tam" data-tam="Grande" data-precio="179">Grande <b>$179</b></button>
+          </div>
+          <div class="fila-add">
+            <div class="qty"><button class="menos" aria-label="Quitar uno">−</button><span class="cant">1</span><button class="mas" aria-label="Agregar uno">+</button></div>
+            <button class="btn-add">Agregar 🍕</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-producto="Pizza Mexicana">
+        <span class="fav">★ El favorito</span>
+        <img src="assets/mexicana.jpg" alt="Pizza Mexicana">
+        <div class="cuerpo">
+          <h3>Pizza Mexicana</h3>
+          <p class="desc">Chorizo, jalapeño, cebolla morada y pimientos. Con el toque picosito que nos gusta.</p>
+          <div class="tamanos">
+            <button class="tam" data-tam="Chica" data-precio="109">Chica <b>$109</b></button>
+            <button class="tam sel" data-tam="Mediana" data-precio="149">Mediana <b>$149</b></button>
+            <button class="tam" data-tam="Grande" data-precio="189">Grande <b>$189</b></button>
+          </div>
+          <div class="fila-add">
+            <div class="qty"><button class="menos" aria-label="Quitar uno">−</button><span class="cant">1</span><button class="mas" aria-label="Agregar uno">+</button></div>
+            <button class="btn-add">Agregar 🍕</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-producto="Pizza Cuatro Quesos">
+        <img src="assets/quesos.jpg" alt="Pizza Cuatro Quesos">
+        <div class="cuerpo">
+          <h3>Pizza Cuatro Quesos</h3>
+          <p class="desc">Mozzarella, parmesano, gouda y queso azul burbujeando. Para los amantes del queso.</p>
+          <div class="tamanos">
+            <button class="tam" data-tam="Chica" data-precio="109">Chica <b>$109</b></button>
+            <button class="tam sel" data-tam="Mediana" data-precio="155">Mediana <b>$155</b></button>
+            <button class="tam" data-tam="Grande" data-precio="195">Grande <b>$195</b></button>
+          </div>
+          <div class="fila-add">
+            <div class="qty"><button class="menos" aria-label="Quitar uno">−</button><span class="cant">1</span><button class="mas" aria-label="Agregar uno">+</button></div>
+            <button class="btn-add">Agregar 🍕</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="revela">
+    <h2>Para <span class="rojo">Acompañar</span></h2>
+    <div class="linea"></div>
+    <div class="grid">
+
+      <article class="card" data-producto="Refresco 600 ml">
+        <img src="assets/refresco.jpg" alt="Refresco 600 ml">
+        <div class="cuerpo">
+          <h3>Refresco 600 ml</h3>
+          <p class="desc">Bien frío, de cola. El compañero de siempre.</p>
+          <div class="precio-unico">$25</div>
+          <div class="fila-add">
+            <div class="qty"><button class="menos" aria-label="Quitar uno">−</button><span class="cant">1</span><button class="mas" aria-label="Agregar uno">+</button></div>
+            <button class="btn-add" data-precio-fijo="25">Agregar 🥤</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-producto="Agua natural 1 L">
+        <img src="assets/agua.jpg" alt="Agua natural 1 litro">
+        <div class="cuerpo">
+          <h3>Agua natural 1 L</h3>
+          <p class="desc">Agua natural bien fría, botella de 1 litro.</p>
+          <div class="precio-unico">$18</div>
+          <div class="fila-add">
+            <div class="qty"><button class="menos" aria-label="Quitar uno">−</button><span class="cant">1</span><button class="mas" aria-label="Agregar uno">+</button></div>
+            <button class="btn-add" data-precio-fijo="18">Agregar 🥤</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="carrito" class="revela">
+    <h2>Tu <span class="rojo">Pedido</span></h2>
+    <div class="linea"></div>
+    <div class="caja">
+      <ul id="listaCarrito"></ul>
+      <p class="vacio" id="carritoVacio">Tu pedido está vacío… por ahora 🍕<br>Elige una pizza y agrégala.</p>
+      <div class="total-fila"><span>Total</span><b id="totalCarrito">$0</b></div>
+      <input id="nombreCliente" type="text" placeholder="A nombre de: (tu nombre)">
+      <button class="btn-enviar" id="btnEnviar" disabled>Enviar pedido por WhatsApp</button>
+      <p class="nota">Al tocar el botón, tu pedido completo llega como un solo mensaje de WhatsApp. Pizzería Rafael · Tehuacán, Puebla.</p>
+    </div>
+  </section>
+
+  <section class="revela">
+    <h2>Preguntas <span class="rojo">Frecuentes</span></h2>
+    <div class="linea"></div>
+    <div class="faq">
+      <h3>¿Tienen servicio a domicilio?</h3>
+      <p>Sí, repartimos en Tehuacán. Haz tu pedido por WhatsApp y te confirmamos el tiempo de entrega según tu zona.</p>
+    </div>
+    <div class="faq">
+      <h3>¿Cuánto tarda mi pizza?</h3>
+      <p>Recién horneada tarda de 25 a 40 minutos aprox. Te avisamos por WhatsApp cuando vaya en camino.</p>
+    </div>
+    <div class="faq">
+      <h3>¿Puedo pedir mitad y mitad?</h3>
+      <p>¡Claro! Pide tu pizza y escríbenos en el mensaje de WhatsApp qué mitad quieres de cada sabor (aplica en mediana y grande).</p>
+    </div>
+  </section>
+
+  <a class="share-btn" href="https://wa.me/?text=Te%20comparto%20el%20men%C3%BA%20de%20Pizzer%C3%ADa%20Rafael%20%F0%9F%8D%95%20Pizzas%20reci%C3%A9n%20horneadas%20en%20Tehuac%C3%A1n%3A%20https%3A%2F%2Fpaginas-qr.github.io%2Fpizzeria-rafael%2F" target="_blank" rel="noopener noreferrer">📲 Compartir menú por WhatsApp</a>
+
+  <footer>
+    <div class="marca">PIZZERÍA RAFAEL</div>
+    Tehuacán, Puebla · Lun a Dom · 1:00 PM a 10:00 PM<br>
+    Página de demostración — menú y precios de ejemplo.
+  </footer>
+</div>
+
+<div id="barraCarrito">🛒 <b id="barraInfo">0 productos · $0</b> — Ver pedido</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+  /* ============================================================
+     CONFIGURACIÓN — número de WhatsApp del negocio (solo dígitos,
+     con lada de país). Es el ÚNICO lugar donde se cambia.
+     ============================================================ */
+  var NUMERO_WHATSAPP = "522383463628";
+  var NEGOCIO = "Pizzería Rafael";
+
+  /* ---------- Carrito ---------- */
+  var carrito = {}; // clave: producto||tamaño -> {producto, tam, precio, cant}
+  var lista = document.getElementById("listaCarrito");
+  var vacio = document.getElementById("carritoVacio");
+  var totalEl = document.getElementById("totalCarrito");
+  var btnEnviar = document.getElementById("btnEnviar");
+  var barra = document.getElementById("barraCarrito");
+  var barraInfo = document.getElementById("barraInfo");
+
+  function dinero(n) { return "$" + n; }
+
+  function renderCarrito() {
+    lista.innerHTML = "";
+    var total = 0, piezas = 0, claves = Object.keys(carrito);
+    claves.forEach(function (k) {
+      var it = carrito[k];
+      total += it.precio * it.cant; piezas += it.cant;
+      var li = document.createElement("li");
+      li.innerHTML = '<div class="detalle"><strong></strong><small></small></div>' +
+        '<div class="mini-qty"><button data-accion="menos">−</button><span></span><button data-accion="mas">+</button></div>' +
+        '<span class="sub"></span><button class="btn-x" data-accion="quitar" aria-label="Quitar del pedido">✕</button>';
+      li.querySelector("strong").textContent = it.producto;
+      li.querySelector("small").textContent = (it.tam ? "Tamaño: " + it.tam + " · " : "") + dinero(it.precio) + " c/u";
+      li.querySelector(".mini-qty span").textContent = it.cant;
+      li.querySelector(".sub").textContent = dinero(it.precio * it.cant);
+      li.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var a = b.getAttribute("data-accion");
+          if (a === "mas") it.cant++;
+          if (a === "menos") { it.cant--; if (it.cant <= 0) delete carrito[k]; }
+          if (a === "quitar") delete carrito[k];
+          renderCarrito();
+        });
+      });
+      lista.appendChild(li);
+    });
+    vacio.style.display = claves.length ? "none" : "block";
+    totalEl.textContent = dinero(total);
+    btnEnviar.disabled = !claves.length;
+    barraInfo.textContent = piezas + (piezas === 1 ? " producto · " : " productos · ") + dinero(total);
+    barra.classList.toggle("visible", claves.length > 0);
+    return total;
+  }
+
+  function agregar(producto, tam, precio, cant) {
+    var k = producto + "||" + (tam || "");
+    if (carrito[k]) carrito[k].cant += cant;
+    else carrito[k] = { producto: producto, tam: tam, precio: precio, cant: cant };
+    renderCarrito();
+    barra.animate(
+      [{ transform: "translateX(-50%) scale(1)" }, { transform: "translateX(-50%) scale(1.07)" }, { transform: "translateX(-50%) scale(1)" }],
+      { duration: 280, easing: "ease-out" }
+    );
+  }
+
+  /* ---------- Tarjetas: tamaños, cantidades y agregar ---------- */
+  document.querySelectorAll(".card").forEach(function (card) {
+    var producto = card.getAttribute("data-producto");
+    var cantEl = card.querySelector(".cant");
+    var cant = 1;
+    card.querySelector(".mas").addEventListener("click", function () { cant++; cantEl.textContent = cant; });
+    card.querySelector(".menos").addEventListener("click", function () { if (cant > 1) cant--; cantEl.textContent = cant; });
+    card.querySelectorAll(".tam").forEach(function (t) {
+      t.addEventListener("click", function () {
+        card.querySelectorAll(".tam").forEach(function (x) { x.classList.remove("sel"); });
+        t.classList.add("sel");
+      });
+    });
+    card.querySelector(".btn-add").addEventListener("click", function () {
+      var fijo = this.getAttribute("data-precio-fijo");
+      if (fijo) { agregar(producto, null, parseInt(fijo, 10), cant); return; }
+      var sel = card.querySelector(".tam.sel");
+      agregar(producto, sel.getAttribute("data-tam"), parseInt(sel.getAttribute("data-precio"), 10), cant);
+    });
+  });
+
+  /* ---------- Enviar pedido por WhatsApp ---------- */
+  btnEnviar.addEventListener("click", function () {
+    var claves = Object.keys(carrito);
+    if (!claves.length) return;
+    var lineas = ["Hola, quiero hacer un pedido de " + NEGOCIO + " 🍕", ""];
+    var total = 0;
+    claves.forEach(function (k) {
+      var it = carrito[k];
+      total += it.precio * it.cant;
+      lineas.push("• " + it.cant + "× " + it.producto + (it.tam ? " (" + it.tam + ")" : "") + " — " + dinero(it.precio * it.cant));
+    });
+    lineas.push("", "Total: " + dinero(total));
+    var nombre = document.getElementById("nombreCliente").value.trim();
+    if (nombre) lineas.push("A nombre de: " + nombre);
+    window.open("https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(lineas.join("\n")), "_blank");
+  });
+
+  barra.addEventListener("click", function () {
+    document.getElementById("carrito").scrollIntoView({ behavior: "smooth" });
+  });
+
+  renderCarrito();
+
+  /* ---------- Secciones que aparecen al bajar ---------- */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".revela").forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(".revela").forEach(function (el) { el.classList.add("visible"); });
+  }
+
+  /* ---------- Entrada animada (GSAP, con respaldo sin animación) ---------- */
+  var intro = document.getElementById("intro");
+  var introCerrada = false;
+  function cerrarIntro() {
+    if (introCerrada) return; introCerrada = true;
+    intro.classList.add("fuera");
+    setTimeout(function () { intro.style.display = "none"; }, 850);
+  }
+  intro.addEventListener("click", cerrarIntro);
+  setTimeout(cerrarIntro, 4200); // respaldo: nunca se queda atorada
+  if (window.gsap) {
+    try {
+      var tl = window.gsap.timeline();
+      tl.from("#intro .rebanada", { y: -420, rotation: -160, duration: 0.9, ease: "bounce.out" })
+        .fromTo("#intro .rebanada", { scaleY: 1 }, { scaleY: 0.86, scaleX: 1.1, duration: 0.14, yoyo: true, repeat: 3, ease: "sine.inOut" }, "-=0.1")
+        .from("#intro .nombre", { y: 26, opacity: 0, duration: 0.55, ease: "power2.out" }, "-=0.5")
+        .from("#intro .lema", { opacity: 0, duration: 0.5 }, "-=0.25")
+        .from("#intro .toca", { opacity: 0, scale: 0.85, duration: 0.4, ease: "back.out(2)" }, "-=0.2");
+      window.gsap.to("#intro .capa", { y: 26, duration: 3.2, yoyo: true, repeat: -1, ease: "sine.inOut", stagger: 0.6 });
+      window.gsap.to("header svg", { rotation: 8, transformOrigin: "50% 15%", duration: 2.4, yoyo: true, repeat: -1, ease: "sine.inOut" });
+    } catch (e) { /* si la animación falla, la página funciona igual */ }
+  }
+</script>
+</body>
+</html>
